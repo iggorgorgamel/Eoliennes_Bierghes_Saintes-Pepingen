@@ -50,7 +50,7 @@ long_center<-sum(eols$long)/7
 inter_pds <- st_intersection(pds,muns)
 
 
- pds_ecol <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__L_ECOLO")
+pds_ecol <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__L_ECOLO")
  # project
  pds_ecol <- st_transform(pds_ecol, CRS("WGS84"))
 # select only 3 municipalities
@@ -60,10 +60,39 @@ inter_pds_ecol <- st_intersection(pds_ecol,muns)
 
  pds_pays <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__INT_PAYS")
  # project
- pds_pays <- st_transform(pds_ecol, CRS("WGS84"))
+ pds_pays <- st_transform(pds_pays, CRS("WGS84"))
 # select only 3 municipalities
 #  pds<-pds[grep("Présence",chiro$DN_DESCRIP),]
 inter_pds_pays <- st_intersection(pds_pays,muns)
+
+
+pds_cult <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__INT_CULT")
+ # project
+pds_cult <- st_transform(pds_cult, CRS("WGS84"))
+# select only 3 municipalities
+#  pds<-pds[grep("Présence",chiro$DN_DESCRIP),]
+inter_pds_cult <- st_intersection(pds_cult,muns)
+
+
+pds_mun <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__COMMUNES")
+ # project
+pds_mun <- st_transform(pds_mun, CRS("WGS84"))
+# select only 3 municipalities
+#  pds<-pds[grep("Présence",chiro$DN_DESCRIP),]
+inter_pds_mun <- st_intersection(pds_mun,muns)
+# ########################### CADASTRE ###############################
+################################################################################
+
+
+
+paca <- st_read(dsn = "data/PP-FiscSit_20260101_shp_31370_01000_Belgium/",layer = "Bpn_CaPa_WAL")
+ # project
+paca <- st_transform(paca, CRS("WGS84"))
+
+paca <-st_make_valid(paca)
+# select only 3 municipalities
+#  pds<-pds[grep("Présence",chiro$DN_DESCRIP),]
+paca <- st_intersection(paca,muns)
 
 # ################################################################################
 ################################################################################
@@ -77,7 +106,7 @@ buf_4_1 <- st_transform(buf_4, CRS("+proj=longlat +datum=WGS84"))
 
 
 # 2. Create a 400-meter buffer around the point
-buf_6 <- st_buffer(pt_projected, dist = 600)
+buf_6 <- st_buffer(pt_projected, dist = 500 + (252/2))
 # buf_4 <- st_transform(map, CRS("EPSG:3812"))
 buf_6_1 <- st_transform(buf_6, CRS("+proj=longlat +datum=WGS84"))
 
@@ -98,7 +127,7 @@ buf_4_2 <- st_transform(buf_4, CRS("+proj=longlat +datum=WGS84"))
 
 
 # 2. Create a 400-meter buffer around the point
-buf_6 <- st_buffer(pt_projected, dist = 600)
+buf_6 <- st_buffer(pt_projected, dist = 500 + (252/2))
 # buf_4 <- st_transform(map, CRS("EPSG:3812"))
 buf_6_2 <- st_transform(buf_6, CRS("+proj=longlat +datum=WGS84"))
 
@@ -119,7 +148,7 @@ buf_4_3 <- st_transform(buf_4, CRS("+proj=longlat +datum=WGS84"))
 
 
 # 2. Create a 400-meter buffer around the point
-buf_6 <- st_buffer(pt_projected, dist = 600)
+buf_6 <- st_buffer(pt_projected, dist = 500 + (252/2))
 # buf_4 <- st_transform(map, CRS("EPSG:3812"))
 buf_6_3 <- st_transform(buf_6, CRS("+proj=longlat +datum=WGS84"))
 
