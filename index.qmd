@@ -9,11 +9,7 @@ library(sf)
 library(leaflet)
 library(sp)
 
-
-
 load("wd.RData")
-
-
 
 ```
 
@@ -24,8 +20,11 @@ load("wd.RData")
 </style>
 
 ```{r, echo=FALSE}
+#| column: screen
 
-icon_eol  <- makeAwesomeIcon(icon = 'bolt', markerColor = 'orange', library='fa', iconColor = 'black')
+icon_eol_aspi  <- makeAwesomeIcon(icon = 'bolt', markerColor = rep('orange',3), library='fa', iconColor = 'black')
+icon_eol_wal  <- makeAwesomeIcon(icon = 'bolt', markerColor = rep("lightgreen",2), library='fa', iconColor = 'black')
+icon_eol_fl  <- makeAwesomeIcon(icon = 'bolt', markerColor = rep("darkgreen",2), library='fa', iconColor = 'black')
 
 # make leaflet map with municipalities
 leaflet(width = "100%",options = leafletOptions(zoomControl = FALSE,maxZoom = 25)) %>%
@@ -40,6 +39,38 @@ leaflet(width = "100%",options = leafletOptions(zoomControl = FALSE,maxZoom = 25
               fillColor = c("orange","green","blue"),fillOpacity = 0.2,
               highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
               group = "Communes") %>%
+
+    addPolygons(data = chiro,
+              fill =  "braun", weight=1,col = "yellow",
+              fillColor = "braun",fillOpacity = 0.2,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Chiro", label = "Présence de Nyctalus noctula") %>%
+
+
+    addPolygons(data = inter_pds_ecol,
+              fill =  "red", weight=1,col = "green",
+              fillColor = "pink",fillOpacity = 0.2,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "PDS", label = inter_pds_ecol$DESCRIPTIO) %>%
+
+
+    addPolygons(data = inter_pds,
+              fill =  "braun", weight=1,col = "yellow",
+              fillColor = "braun",fillOpacity = 0.2,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "PDS", label = inter_pds$DESCRIPTIO) %>%
+
+      addPolygons(data = inter_pds_ecol,
+              fill =  "braun", weight=1,col = "yellow",
+              fillColor = "braun",fillOpacity = 0.2,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "PDS", label = inter_pds_ecol$DESCRIPTIO) %>%
+
+    addPolygons(data = inter_pds_pays,
+              fill =  "braun", weight=1,col = "yellow",
+              fillColor = "braun",fillOpacity = 0.2,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "PDS", label = inter_pds_pays$DESCRIPTIO) %>%
 
     addPolygons(data = buf_8_1,
               fill =  "green", weight=1,col = "black",
@@ -56,6 +87,30 @@ leaflet(width = "100%",options = leafletOptions(zoomControl = FALSE,maxZoom = 25
               fillColor = c("green"),fillOpacity = 0.5,
               highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
               group = "Buffer 800m_3") %>%
+    addPolygons(data = buf_8_4,
+              fill =  "green", weight=1,col = "black",
+              fillColor = c("green"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 800m_4") %>%
+    addPolygons(data = buf_8_5,
+              fill =  "green", weight=1,col = "black",
+              fillColor = c("green"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 800m_5") %>%
+    addPolygons(data = buf_8_6,
+              fill =  "green", weight=1,col = "black",
+              fillColor = c("green"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 800m_6") %>%
+    addPolygons(data = buf_8_7,
+              fill =  "green", weight=1,col = "black",
+              fillColor = c("green"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 800m_7") %>%
+
+
+
+
     addPolygons(data = buf_6_1,
               fill =  "orange", weight=1,col = "black",
               fillColor = c("orange"),fillOpacity = 0.5,
@@ -71,6 +126,28 @@ leaflet(width = "100%",options = leafletOptions(zoomControl = FALSE,maxZoom = 25
               fillColor = c("orange"),fillOpacity = 0.5,
               highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
               group = "Buffer 600m_3") %>%
+   addPolygons(data = buf_6_4,
+              fill =  "orange", weight=1,col = "black",
+              fillColor = c("orange"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 600m_4") %>%
+    addPolygons(data = buf_6_5,
+              fill =  "orange", weight=1,col = "black",
+              fillColor = c("orange"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 600m_5") %>%
+    addPolygons(data = buf_6_6,
+              fill =  "orange", weight=1,col = "black",
+              fillColor = c("orange"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 600m_6") %>%
+    addPolygons(data = buf_6_7,
+              fill =  "orange", weight=1,col = "black",
+              fillColor = c("orange"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 600m_7") %>%
+
+
 
     addPolygons(data = buf_4_1,
               fill =  "red", weight=1,col = "black",
@@ -87,18 +164,46 @@ leaflet(width = "100%",options = leafletOptions(zoomControl = FALSE,maxZoom = 25
               fillColor = c("red"),fillOpacity = 0.5,
               highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
               group = "Buffer 400m_3") %>%
+    addPolygons(data = buf_4_4,
+              fill =  "red", weight=1,col = "black",
+              fillColor = c("red"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 400m_4") %>%
+    addPolygons(data = buf_4_5,
+              fill =  "red", weight=1,col = "black",
+              fillColor = c("red"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 400m_5") %>%
+    addPolygons(data = buf_4_6,
+              fill =  "red", weight=1,col = "black",
+              fillColor = c("red"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 400m_6") %>%
+    addPolygons(data = buf_4_7,
+              fill =  "red", weight=1,col = "black",
+              fillColor = c("red"),fillOpacity = 0.5,
+              highlightOptions = highlightOptions(color='grey',weight=3,bringToFront = TRUE),
+              group = "Buffer 400m_7") %>%
 
     
 
 
 
-    addAwesomeMarkers(lng = eols$long, lat = eols$lat, label = eols$label,group = "Eoliennes",icon = icon_eol)%>%
+    addAwesomeMarkers(lng = eols$long[1:3], lat = eols$lat[1:3], label = eols$name[1:3],group = "Eols_aspi",icon = icon_eol_aspi)%>%
+    addAwesomeMarkers(lng = eols$long[4:5], lat = eols$lat[4:5], label = eols$name[4:5],group = "Eols_Molini_Wal",icon = icon_eol_wal)%>%
+    addAwesomeMarkers(lng = eols$long[6:7], lat = eols$lat[6:7], label = eols$name[6:7],group = "Eols_Molini_Fl",icon = icon_eol_fl)%>%
+
     addLayersControl(
     baseGroups = c("OSM","ESRI"),
-    overlayGroups = c("Eoliennes","Communes",
+    overlayGroups = c("Eols_aspi","Eols_Molini_Wal","Eols_Molini_Fl","Communes","Chiro",
+                        "PDS",
                         "Buffer 400m_1","Buffer 600m_1","Buffer 800m_1",
                         "Buffer 400m_2","Buffer 600m_2","Buffer 800m_2",
-                        "Buffer 400m_3","Buffer 600m_3","Buffer 800m_3"),
+                        "Buffer 400m_3","Buffer 600m_3","Buffer 800m_3",
+                        "Buffer 400m_4","Buffer 600m_4","Buffer 800m_4",
+                        "Buffer 400m_5","Buffer 600m_5","Buffer 800m_5",
+                        "Buffer 400m_6","Buffer 600m_6","Buffer 800m_6",
+                        "Buffer 400m_7","Buffer 600m_7","Buffer 800m_7"),
     options = layersControlOptions(collapsed = TRUE),
     position = "topright"
   )

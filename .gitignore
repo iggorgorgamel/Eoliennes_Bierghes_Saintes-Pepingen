@@ -51,3 +51,5 @@ rsconnect/
 .quarto/*
 
 renv/.gitignore
+/.quarto/
+**/*.quarto_ipynb

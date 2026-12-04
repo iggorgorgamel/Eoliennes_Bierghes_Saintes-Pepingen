@@ -1,6 +1,26 @@
 ---
 title: "A propos"
 ---
+# Sources
+
+## Coordonnées des éoliennes
+
+- position des éoliennes Aspiravi: communication personelle S. Smets
+- position des éoliennes Molini - Wallonie: [Site du projet Luminus](https://www.luminus.be/fr/corporate/production-d-energie/energie-eolienne/nos-parcs-eoliens/molini-saintes/)
+- position des éoliennes Molini - Wallonie: [Site du projet Luminus](https://www.luminus.be/fr/corporate/production-d-energie/energie-eolienne/nos-parcs-eoliens/molini-heikruis/)
+
+Transformation des coordonnées de Lambert à 2008 en degrés décimaux via [ce site](https://zoologie.umons.ac.be/tc/conversions.aspx)
+
+## Probabilité de détection des chiroptères forestiers
+
+[Source](https://geoportail.wallonie.be/catalogue/63db7409-ef88-4290-85b0-83d9218f1d06.html)
+
+
+## Plan parcellaire cadastral - 01-01-2026
+
+[SPF Finance](https://finances.belgium.be/fr/experts-partenaires/donnees-ouvertes-patrimoine/jeux-donnees/portail-telechargement)
+
+
 
 Dernière mise à jour:
 

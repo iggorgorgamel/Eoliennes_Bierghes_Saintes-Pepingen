@@ -7,14 +7,13 @@ library(sp)
 library(quarto)
 
 
-##### Eol position
+##### Eol position - ASPIRAVI
 
-eols <- read.csv("data/eol_pos.csv",sep=";")
-
+eols <- read.csv("data/eol_pos.csv",sep=",")
 # center eol
 
-lat_center<-sum(eols$lat)/3
-long_center<-sum(eols$long)/3
+lat_center<-sum(eols$lat)/7
+long_center<-sum(eols$long)/7
 
 # ################################################################################
 #  make map
@@ -22,13 +21,51 @@ long_center<-sum(eols$long)/3
 # https://www.atlas-belgique.be/index.php/fr/ressources/donnees-cartographiques/
  muns <- st_read(dsn = "data/communes_L08/",layer = "Commune-2025-01-01")
  # project
- muns <- st_transform(map, CRS("WGS84"))
+ muns <- st_transform(muns, CRS("WGS84"))
 # select only 3 municipalities
- muns<-map[map$libgeo_fr %in% c("Rebecq","Tubize","Pepingen"),]
+ muns<-muns[muns$libgeo_fr %in% c("Rebecq","Tubize","Pepingen"),]
 # ################################################################################
 
-# compute buffer around the three points
 
+# ##################### CHIRPTERE #####################################
+#  make map
+#  read shape
+# https://www.atlas-belgique.be/index.php/fr/ressources/donnees-cartographiques/
+ chiro <- st_read(dsn = "data/PROBA_PRES_CHIROP_SHAPE_3812/",layer = "PROBA_PRES_CHIROP__NYCNOC")
+ # project
+ chiro <- st_transform(chiro, CRS("WGS84"))
+# select only 3 municipalities
+ chiro<-chiro[grep("Présence",chiro$DN_DESCRIP),]
+# ################################################################################
+# compute buffer around the three points
+# ##################### PDS #####################################
+#  make map
+#  read shape
+# https://www.atlas-belgique.be/index.php/fr/ressources/donnees-cartographiques/
+ pds <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__AFFECT")
+ # project
+ pds <- st_transform(pds, CRS("WGS84"))
+# select only 3 municipalities
+#  pds<-pds[grep("Présence",chiro$DN_DESCRIP),]
+inter_pds <- st_intersection(pds,muns)
+
+
+ pds_ecol <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__L_ECOLO")
+ # project
+ pds_ecol <- st_transform(pds_ecol, CRS("WGS84"))
+# select only 3 municipalities
+#  pds<-pds[grep("Présence",chiro$DN_DESCRIP),]
+inter_pds_ecol <- st_intersection(pds_ecol,muns)
+
+
+ pds_pays <- st_read(dsn = "data/PDS_SHAPE_31370 (1)/",layer = "PDS__INT_PAYS")
+ # project
+ pds_pays <- st_transform(pds_ecol, CRS("WGS84"))
+# select only 3 municipalities
+#  pds<-pds[grep("Présence",chiro$DN_DESCRIP),]
+inter_pds_pays <- st_intersection(pds_pays,muns)
+
+# ################################################################################
 ################################################################################
 # 1. Create a spatial point and set it to a projected CRS (e.g., EPSG: 3857 in meters)
 pt <- st_sfc(st_point(c(eols$long[1], eols$lat[1])), crs = "WGS84")
@@ -92,6 +129,97 @@ buf_8 <- st_buffer(pt_projected, dist = 800)
 # buf_4 <- st_transform(map, CRS("EPSG:3812"))
 buf_8_3 <- st_transform(buf_8, CRS("+proj=longlat +datum=WGS84"))
 # ################################################################################
+
+# ################################################################################
+################################################################################
+# 1. Create a spatial point and set it to a projected CRS (e.g., EPSG: 3857 in meters)
+pt <- st_sfc(st_point(c(eols$long[4], eols$lat[4])), crs = "WGS84")
+pt_projected <- st_transform(pt, crs = "WGS84")
+# 2. Create a 400-meter buffer around the point
+buf_4 <- st_buffer(pt_projected, dist = 400)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_4_4 <- st_transform(buf_4, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_6 <- st_buffer(pt_projected, dist = 600)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_6_4 <- st_transform(buf_6, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_8 <- st_buffer(pt_projected, dist = 800)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_8_4 <- st_transform(buf_8, CRS("+proj=longlat +datum=WGS84"))
+
+
+# ################################################################################
+################################################################################
+# 1. Create a spatial point and set it to a projected CRS (e.g., EPSG: 3857 in meters)
+pt <- st_sfc(st_point(c(eols$long[5], eols$lat[5])), crs = "WGS84")
+pt_projected <- st_transform(pt, crs = "WGS84")
+# 2. Create a 400-meter buffer around the point
+buf_4 <- st_buffer(pt_projected, dist = 400)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_4_5 <- st_transform(buf_4, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_6 <- st_buffer(pt_projected, dist = 600)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_6_5 <- st_transform(buf_6, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_8 <- st_buffer(pt_projected, dist = 800)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_8_5 <- st_transform(buf_8, CRS("+proj=longlat +datum=WGS84"))
+
+
+# ################################################################################
+################################################################################
+# 1. Create a spatial point and set it to a projected CRS (e.g., EPSG: 3857 in meters)
+pt <- st_sfc(st_point(c(eols$long[6], eols$lat[6])), crs = "WGS84")
+pt_projected <- st_transform(pt, crs = "WGS84")
+# 2. Create a 400-meter buffer around the point
+buf_4 <- st_buffer(pt_projected, dist = 400)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_4_6 <- st_transform(buf_4, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_6 <- st_buffer(pt_projected, dist = 600)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_6_6 <- st_transform(buf_6, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_8 <- st_buffer(pt_projected, dist = 800)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_8_6 <- st_transform(buf_8, CRS("+proj=longlat +datum=WGS84"))
+
+
+# ################################################################################
+################################################################################
+# 1. Create a spatial point and set it to a projected CRS (e.g., EPSG: 3857 in meters)
+pt <- st_sfc(st_point(c(eols$long[7], eols$lat[7])), crs = "WGS84")
+pt_projected <- st_transform(pt, crs = "WGS84")
+# 2. Create a 400-meter buffer around the point
+buf_4 <- st_buffer(pt_projected, dist = 400)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_4_7 <- st_transform(buf_4, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_6 <- st_buffer(pt_projected, dist = 600)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_6_7 <- st_transform(buf_6, CRS("+proj=longlat +datum=WGS84"))
+
+
+# 2. Create a 400-meter buffer around the point
+buf_8 <- st_buffer(pt_projected, dist = 800)
+# buf_4 <- st_transform(map, CRS("EPSG:3812"))
+buf_8_7 <- st_transform(buf_8, CRS("+proj=longlat +datum=WGS84"))
 # # make map
 # # read shape
 # map <- st_read(dsn = "data/capa/",layer = "Bpn_CaPa")
